@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="دليل التحاليل الطبية والأسعار في معمل أم القرى.">
+  <title>معمل أم القرى للتحاليل الطبية | دليل التحاليل</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/loader.js" defer></script>
+  <script src="js/tests.js" defer></script>
+</head>
+<body>
+
+  <!-- شاشة التحميل الطبية بالسرنجة -->
+  <div id="pageLoader" class="page-loader" aria-label="معمل أم القرى">
+    <svg class="loader-svg" viewBox="0 0 250 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="8" y1="35" x2="48" y2="35" stroke="#777777" stroke-width="2.5" stroke-linecap="round" />
+      <rect x="48" y="29" width="12" height="12" rx="2" fill="#1b4d3e" />
+      <rect x="60" y="21" width="90" height="28" rx="3" fill="#ffffff" />
+      <g transform="translate(62, 23)">
+        <rect class="syringe-liquid" x="0" y="0" width="80" height="24" fill="#9b2226" />
+      </g>
+      <g class="syringe-plunger">
+        <rect x="62" y="23" width="8" height="24" rx="1" fill="#333333" />
+        <rect x="70" y="32" width="82" height="6" fill="#b5b5b5" />
+        <rect x="152" y="20" width="7" height="30" rx="2" fill="#1b4d3e" />
+      </g>
+      <rect x="60" y="21" width="90" height="28" rx="3" fill="none" stroke="#1b4d3e" stroke-width="2" />
+      <rect x="148" y="14" width="6" height="42" rx="2" fill="#1b4d3e" />
+      <line x1="76" y1="21" x2="76" y2="29" stroke="#1b4d3e" stroke-width="1.5" />
+      <line x1="92" y1="21" x2="92" y2="32" stroke="#1b4d3e" stroke-width="1.5" />
+      <line x1="108" y1="21" x2="108" y2="29" stroke="#1b4d3e" stroke-width="1.5" />
+      <line x1="124" y1="21" x2="124" y2="32" stroke="#1b4d3e" stroke-width="1.5" />
+      <line x1="140" y1="21" x2="140" y2="29" stroke="#1b4d3e" stroke-width="1.5" />
+    </svg>
+    <p class="loader-text">معمل أم القرى</p>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="images/logo.svg" alt="شعار معمل أم القرى للتحاليل الطبية" class="brand-logo">
+      </a>
+      <nav class="main-nav" aria-label="القائمة الرئيسية">
+        <ul>
+          <li><a href="index.html">بيانات المريض</a></li>
+          <li><a href="tests.html" class="active">دليل التحاليل</a></li>
+          <li><a href="booking.html">حجز موعد</a></li>
+          <li><a href="results.html">استلام النتائج</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-title">
+        <h1>دليل التحاليل الطبية والأسعار</h1>
+        <p>ابحث عن التحليل المطلوب وأضفه إلى قائمتك لحساب التكلفة والمتابعة لحجز الموعد.</p>
+      </div>
+
+      <div class="two-col-layout">
+        <section class="card" aria-labelledby="catalog-heading">
+          <h2 id="catalog-heading">قائمة التحاليل المتاحة</h2>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="searchInput">بحث باسم التحليل</label>
+              <input id="searchInput" type="search" placeholder="مثال: صورة دم، سكر، فيتامين د...">
+            </div>
+
+            <div class="form-group">
+              <label for="categoryFilter">تصفية حسب القسم</label>
+              <select id="categoryFilter">
+                <option value="all">جميع الأقسام</option>
+                <option value="تحاليل الدم">تحاليل الدم</option>
+                <option value="السكر والدهون">السكر والدهون</option>
+                <option value="وظائف الأعضاء">وظائف الأعضاء</option>
+                <option value="الهرمونات والفيتامينات">الهرمونات والفيتامينات</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="resultsCount" class="muted-text" style="margin-bottom: 14px;"></p>
+
+          <div id="testsContainer" class="tests-grid"></div>
+        </section>
+
+        <aside class="sidebar-stack">
+          <section class="card">
+            <h2>المريض الحالي</h2>
+            <div id="patientBox"></div>
+          </section>
+
+          <section class="card">
+            <h2>التحاليل المختارة</h2>
+            <ul id="selectedTestsList" class="info-list"></ul>
+            <div id="selectedSummary"></div>
+
+            <div class="form-actions" style="margin-top: 14px;">
+              <a href="booking.html" id="goBookingBtn" class="btn btn-primary btn-block hidden">الانتقال لحجز الموعد</a>
+              <button type="button" id="clearTestsBtn" class="btn btn-secondary btn-block hidden">مسح القائمة</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>جميع الحقوق محفوظة &copy; 2026 معمل أم القرى للتحاليل الطبية</p>
+    </div>
+  </footer>
+
+</body>
+</html>

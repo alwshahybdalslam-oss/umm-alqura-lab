@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="حجز موعد زيارة منزلية أو زيارة فرع معمل أم القرى للتحاليل الطبية.">
+  <title>معمل أم القرى للتحاليل الطبية | حجز موعد</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/loader.js" defer></script>
+  <script src="js/booking.js" defer></script>
+</head>
+<body>
+
+  <!-- شاشة التحميل الطبية بالسرنجة -->
+  <div id="pageLoader" class="page-loader" aria-label="معمل أم القرى">
+    <svg class="loader-svg" viewBox="0 0 250 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="8" y1="35" x2="48" y2="35" stroke="#777777" stroke-width="2.5" stroke-linecap="round" />
+      <rect x="48" y="29" width="12" height="12" rx="2" fill="#1b4d3e" />
+      <rect x="60" y="21" width="90" height="28" rx="3" fill="#ffffff" />
+      <g transform="translate(62, 23)">
+        <rect class="syringe-liquid" x="0" y="0" width="80" height="24" fill="#9b2226" />
+      </g>
+      <g class="syringe-plunger">
+        <rect x="62" y="23" width="8" height="24" rx="1" fill="#333333" />
+        <rect x="70" y="32" width="82" height="6" fill="#b5b5b5" />
+        <rect x="152" y="20" width="7" height="30" rx="2" fill="#1b4d3e" />
+      </g>
+      <rect x="60" y="21" width="90" height="28" rx="3" fill="none" stroke="#1b4d3e" stroke-width="2" />
+      <rect x="148" y="14" width="6" height="42" rx="2" fill="#1b4d3e" />
+      <line x1="76" y1="21" x2="76" y2="29" stroke="#1b4d3e" stroke-width="1.5" />
+      <line x1="92" y1="21" x2="92" y2="32" stroke="#1b4d3e" stroke-width="1.5" />
+      <line x1="108" y1="21" x2="108" y2="29" stroke="#1b4d3e" stroke-width="1.5" />
+      <line x1="124" y1="21" x2="124" y2="32" stroke="#1b4d3e" stroke-width="1.5" />
+      <line x1="140" y1="21" x2="140" y2="29" stroke="#1b4d3e" stroke-width="1.5" />
+    </svg>
+    <p class="loader-text">معمل أم القرى</p>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="images/logo.svg" alt="شعار معمل أم القرى للتحاليل الطبية" class="brand-logo">
+      </a>
+      <nav class="main-nav" aria-label="القائمة الرئيسية">
+        <ul>
+          <li><a href="index.html">بيانات المريض</a></li>
+          <li><a href="tests.html">دليل التحاليل</a></li>
+          <li><a href="booking.html" class="active">حجز موعد</a></li>
+          <li><a href="results.html">استلام النتائج</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-title">
+        <h1>حجز موعد سحب العينة</h1>
+        <p>اختر بين الحضور لفرع المعمل أو طلب زيارة منزلية، وحدد التاريخ والفترة المناسبة لك.</p>
+      </div>
+
+      <div class="two-col-layout">
+        <div class="sidebar-stack">
+          <!-- نموذج الحجز -->
+          <section class="card" aria-labelledby="booking-heading">
+            <h2 id="booking-heading">تفاصيل الموعد</h2>
+
+            <div id="bookingErrorBox" class="alert alert-error" role="alert"></div>
+            <div id="bookingSuccessBox" class="alert alert-success" role="status"></div>
+
+            <form id="bookingForm" novalidate>
+              <fieldset>
+                <legend>طريقة سحب العينة <span class="required-mark">*</span></legend>
+                <div class="options-group">
+                  <label class="option-label">
+                    <input type="radio" name="visitType" value="lab" checked>
+                    زيارة المعمل (مجاناً)
+                  </label>
+                  <label class="option-label">
+                    <input type="radio" name="visitType" value="home">
+                    زيارة منزلية (+60 ج.م)
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- يظهر في حالة زيارة المعمل -->
+              <div id="labBranchSection" class="form-group">
+                <label for="branch">اختر فرع المعمل <span class="required-mark">*</span></label>
+                <select id="branch" name="branch">
+                  <option value="الفرع الرئيسي - شارع الجامعة">الفرع الرئيسي - شارع الجامعة</option>
+                  <option value="فرع وسط البلد - ميدان المحطة">فرع وسط البلد - ميدان المحطة</option>
+                  <option value="فرع الحي الجديد - بجوار المستشفى العام">فرع الحي الجديد - بجوار المستشفى العام</option>
+                </select>
+              </div>
+
+              <!-- يظهر فقط في حالة الزيارة المنزلية -->
+              <fieldset id="homeAddressSection" class="hidden">
+                <legend>عنوان الزيارة المنزلية</legend>
+                <div class="form-group">
+                  <label for="area">المدينة / المنطقة <span class="required-mark">*</span></label>
+                  <input id="area" name="area" type="text" placeholder="مثال: حي السلام">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="address">العنوان بالتفصيل وأقرب علامة مميزة <span class="required-mark">*</span></label>
+                  <textarea id="address" name="address" rows="2" placeholder="اسم الشارع، رقم العقار، الدور، الشقة..."></textarea>
+                </div>
+              </fieldset>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="visitDate">تاريخ الموعد <span class="required-mark">*</span></label>
+                  <input id="visitDate" name="visitDate" type="date" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="timeSlot">الفترة الزمنية <span class="required-mark">*</span></label>
+                  <select id="timeSlot" name="timeSlot" required>
+                    <option value="">-- اختر الوقت المناسب --</option>
+                    <option value="صباحاً (8:00 ص - 11:00 ص)">صباحاً (8:00 ص - 11:00 ص)</option>
+                    <option value="ظهراً (11:00 ص - 3:00 م)">ظهراً (11:00 ص - 3:00 م)</option>
+                    <option value="عصراً (3:00 م - 6:00 م)">عصراً (3:00 م - 6:00 م)</option>
+                    <option value="مساءً (6:00 م - 9:30 م)">مساءً (6:00 م - 9:30 م)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="paymentMethod">طريقة الدفع</label>
+                <select id="paymentMethod" name="paymentMethod">
+                  <option value="نقداً عند سحب العينة">نقداً عند سحب العينة</option>
+                  <option value="بطاقة بنكية (فيزا / ميزة)">بطاقة بنكية (فيزا / ميزة)</option>
+                  <option value="تأمين طبي / نقابة">تأمين طبي / نقابة</option>
+                </select>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">تأكيد الحجز</button>
+                <a href="tests.html" class="btn btn-secondary">تعديل التحاليل المختارة</a>
+              </div>
+            </form>
+          </section>
+
+          <!-- بطاقة تأكيد الحجز بعد الإرسال -->
+          <section id="confirmationSection" class="card hidden" aria-labelledby="confirm-heading">
+            <h2 id="confirm-heading">إيصال تأكيد الحجز</h2>
+            <div id="confirmationDetails" class="summary-box"></div>
+            <div class="form-actions" style="margin-top: 14px;">
+              <a href="results.html" class="btn btn-primary">الانتقال لصفحة استلام النتائج</a>
+            </div>
+          </section>
+        </div>
+
+        <aside class="sidebar-stack">
+          <section class="card">
+            <h2>ملخص الطلب والتكلفة</h2>
+            <div id="bookingSummaryContent"></div>
+            <div id="fastingNotice" class="alert alert-error show hidden" style="margin-top: 12px; margin-bottom: 0;"></div>
+          </section>
+
+          <section class="card">
+            <h2>أحدث الحجوزات المسجلة</h2>
+            <div id="recentBookingsList"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>جميع الحقوق محفوظة &copy; 2026 معمل أم القرى للتحاليل الطبية</p>
+    </div>
+  </footer>
+
+</body>
+</html>
