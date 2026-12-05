@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 64" width="270" height="64" role="img" aria-label="شعار معمل أم القرى للتحاليل الطبية">
+  
+  <rect x="208" y="4" width="56" height="56" rx="12" fill="#1b4d3e" />
+  <rect x="212" y="8" width="48" height="48" rx="9" fill="none" stroke="#c9b896" stroke-width="1.2" opacity="0.7" />
+
+  
+  <path d="M230 16 H242 V40 A6 6 0 0 1 230 40 Z" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" />
+  <line x1="227" y1="16" x2="245" y2="16" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+  
+  <path d="M232 32 H240 V40 A4 4 0 0 1 232 40 Z" fill="#9b2226" />
+  
+  <line x1="220" y1="24" x2="220" y2="32" stroke="#c9b896" stroke-width="2" stroke-linecap="round" />
+  <line x1="216" y1="28" x2="224" y2="28" stroke="#c9b896" stroke-width="2" stroke-linecap="round" />
+
+  
+  <text x="102" y="30" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="21" font-weight="bold" fill="#1b4d3e">معمل أم القرى</text>
+  <text x="102" y="50" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="13" fill="#5a635e">للتحاليل الطبية المتكاملة</text>
+</svg>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="استلام وطباعة نتائج التحاليل الطبية من معمل أم القرى.">
+  <title>معمل أم القرى للتحاليل الطبية | استلام النتائج</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/loader.js" defer></script>
+  <script src="js/results.js" defer></script>
+</head>
+<body>
+
+  <!-- شاشة التحميل الطبية بالسرنجة -->
+  <div id="pageLoader" class="page-loader" aria-label="معمل أم القرى">
+    <svg class="loader-svg" viewBox="0 0 250 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="8" y1="35" x2="48" y2="35" stroke="#777777" stroke-width="2.5" stroke-linecap="round" />
+      <rect x="48" y="29" width="12" height="12" rx="2" fill="#1b4d3e" />
+      <rect x="60" y="21" width="90" height="28" rx="3" fill="#ffffff" />
+      <g transform="translate(62, 23)">
+        <rect class="syringe-liquid" x="0" y="0" width="80" height="24" fill="#9b2226" />
+      </g>
+      <g class="syringe-plunger">
+        <rect x="62" y="23" width="8" height="24" rx="1" fill="#333333" />
+        <rect x="70" y="32" width="82" height="6" fill="#b5b5b5" />
+        <rect x="152" y="20" width="7" height="30" rx="2" fill="#1b4d3e" />
+      </g>
+      <rect x="60" y="21" width="90" height="28" rx="3" fill="none" stroke="#1b4d3e" stroke-width="2" />
+      <rect x="148" y="14" width="6" height="42" rx="2" fill="#1b4d3e" />
+      <line x1="76" y1="21" x2="76" y2="29" stroke="#1b4d3e" stroke-width="1.5" />
+      <line x1="92" y1="21" x2="92" y2="32" stroke="#1b4d3e" stroke-width="1.5" />
+      <line x1="108" y1="21" x2="108" y2="29" stroke="#1b4d3e" stroke-width="1.5" />
+      <line x1="124" y1="21" x2="124" y2="32" stroke="#1b4d3e" stroke-width="1.5" />
+      <line x1="140" y1="21" x2="140" y2="29" stroke="#1b4d3e" stroke-width="1.5" />
+    </svg>
+    <p class="loader-text">معمل أم القرى</p>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="images/logo.svg" alt="شعار معمل أم القرى للتحاليل الطبية" class="brand-logo">
+      </a>
+      <nav class="main-nav" aria-label="القائمة الرئيسية">
+        <ul>
+          <li><a href="index.html">بيانات المريض</a></li>
+          <li><a href="tests.html">دليل التحاليل</a></li>
+          <li><a href="booking.html">حجز موعد</a></li>
+          <li><a href="results.html" class="active">استلام النتائج</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-title no-print">
+        <h1>استلام نتائج التحاليل</h1>
+        <p>أدخل كود الحجز أو رقم الموبايل لعرض التقرير الطبي الكامل وطباعته.</p>
+      </div>
+
+      <div class="two-col-layout">
+        <div class="sidebar-stack">
+          <!-- نموذج الاستعلام -->
+          <section class="card no-print" aria-labelledby="search-heading">
+            <h2 id="search-heading">الاستعلام عن النتيجة</h2>
+
+            <div id="searchErrorBox" class="alert alert-error" role="alert"></div>
+
+            <form id="resultSearchForm" novalidate>
+              <div class="form-group">
+                <label for="queryInput">كود الحجز أو رقم الموبايل</label>
+                <input id="queryInput" name="queryInput" type="text" placeholder="مثال: UQ-2026-1001 أو 01012345678" required>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">عرض النتيجة</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- التقرير الطبي -->
+          <section id="reportSection" class="card hidden" aria-labelledby="report-heading">
+            <div class="test-header" style="margin-bottom: 14px; align-items: center;">
+              <div>
+                <h2 id="report-heading" style="border-bottom: none; margin-bottom: 2px; padding-bottom: 0;">تقرير التحاليل الطبية</h2>
+                <p class="muted-text">معمل أم القرى للتحاليل الطبية المتكاملة</p>
+              </div>
+              <img src="images/logo.svg" alt="شعار معمل أم القرى" style="height: 44px; width: auto;">
+            </div>
+
+            <div id="reportMeta" class="summary-box"></div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>اسم التحليل</th>
+                    <th>النتيجة</th>
+                    <th>الوحدة</th>
+                    <th>المعدل الطبيعي</th>
+                    <th>الحالة</th>
+                  </tr>
+                </thead>
+                <tbody id="resultsTableBody"></tbody>
+              </table>
+            </div>
+
+            <p id="doctorNoteBox" class="muted-text" style="margin-top: 14px;"></p>
+
+            <div class="form-actions no-print" style="margin-top: 18px;">
+              <button type="button" id="printReportBtn" class="btn btn-primary">طباعة التقرير</button>
+              <a href="booking.html" class="btn btn-secondary">حجز موعد جديد</a>
+            </div>
+          </section>
+        </div>
+
+        <aside class="sidebar-stack no-print">
+          <section class="card">
+            <h2>الحجوزات المسجلة على الجهاز</h2>
+            <div id="savedBookingsContainer"></div>
+          </section>
+
+          <section class="card">
+            <h2>إرشادات قراءة التقرير</h2>
+            <ul class="info-list">
+              <li><strong>طبيعي:</strong> النتيجة تقع ضمن المعدل المرجعي القياسي.</li>
+              <li><strong>مرتفع / منخفض:</strong> يُنصح بمراجعة الطبيب المختص للتقييم.</li>
+              <li><strong>الطباعة:</strong> يمكنك حفظ التقرير كملف PDF من نافذة الطباعة مباشرة.</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>جميع الحقوق محفوظة &copy; 2026 معمل أم القرى للتحاليل الطبية</p>
+    </div>
+  </footer>
+
+</body>
+</html>
